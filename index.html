@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان كريم 🌙</title>
+
+<style>
+body {
+  margin:0;
+  font-family: "Tahoma", sans-serif;
+  color:#fff;
+  overflow-x:hidden;
+  text-align:center;
+  background: #0f2027;
+  background: linear-gradient(180deg,#0f2027,#203a43,#2c5364);
+}
+
+/* ======== خلفية رمضان متحركة ======== */
+.star, .moon, .lantern {
+  position:absolute;
+  z-index:-2;
+  opacity:0.8;
+  animation: float 12s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* ======== Header ======== */
+header{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:20px 0;
+}
+header img{height:50px; margin-left:10px;}
+
+/* ======== Container ======== */
+.container{ max-width:500px; margin:0 auto; padding:20px;}
+
+/* ======== Cards ======== */
+.card{
+  background: rgba(255,255,255,0.1);
+  border-radius:15px;
+  padding:20px;
+  margin:15px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+.card:hover{ background: rgba(255,255,255,0.2); transform: scale(1.02);}
+
+/* ======== Buttons ======== */
+.day-btn{
+  padding:12px;
+  margin:8px 0;
+  background: rgba(255,255,255,0.1);
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.day-btn:hover{ background: rgba(255,255,255,0.2); transform: scale(1.02);}
+
+/* ======== السبحة ======== */
+#tasbeeh{ font-size:20px; margin:10px 0; cursor:pointer; }
+
+/* ======== Spin Button ======== */
+.spin-btn{
+  padding:15px 20px;
+  border-radius:15px;
+  background: rgba(255,255,255,0.2);
+  cursor:pointer;
+  margin-top:15px;
+  display:inline-block;
+  transition:0.3s;
+}
+.spin-btn:hover{ background: rgba(255,255,255,0.3); transform: scale(1.05); }
+
+/* ======== Footer ======== */
+footer{ font-size:12px; margin-top:20px; opacity:0.6; }
+</style>
+</head>
+
+<body>
+<!-- ======== عناصر متحركة ======== -->
+<img src="https://i.ibb.co/3fyMJrB/moon.png" class="moon" style="top:30px;right:50px;width:50px;">
+<img src="https://i.ibb.co/Zm3F2L6/star.png" class="star" style="top:100px;left:150px;width:20px;">
+<img src="https://i.ibb.co/8Xv8sXC/star.png" class="star" style="top:200px;right:120px;width:25px;">
+<img src="https://i.ibb.co/xXkgpWx/lantern.png" class="lantern" style="top:20px;left:30px;width:40px;">
+
+<div class="container">
+<header>
+  <img src="https://i.ibb.co/3C3kS2D/logo.png" alt="مركز شباب الجزيرة">
+  <h1>🌙 رمضان كريم</h1>
+</header>
+
+<div id="app"></div>
+</div>
+
+<footer>تصميم الموقع 🌙</footer>
+
+<script>
+/* ================== البيانات ================== */
+const messages = [
+"رمضان جه علشان يهدّي قلبك.","ربنا سامع اللي في قلبك.","الاستغفار أمان.","ربنا عمره ما سابك.","الذكر راحة.","القرب بيبدأ بخطوة.","القرآن شفاء.","الفهم نور.","الخير بيرجع.","كلمة يارب كفاية.",
+"اطمّن.","ربنا شايف.","الدعاء شفاء.","لسه الخير.","الشكر حياة.","لسانك أمان.","نور ثابت.","رزقك جاي.","سلّم.","السجود راحة.",
+"قريب.","الليل إجابة.","اسمع ربنا.","الذكر أمان.","باب التوبة مفتوح.","أهلك نعمة.","ليلة تغيّر عمر.","الفرج قريب.","التعب له معنى.","رمضان ساب أثر."
+];
+
+const challenges = [
+{type:"ذكر", text:"استغفر الله 33 مرة"},{type:"دعاء", text:"اللهم اهدني لما تحبه وترضاه"},{type:"ذكر", text:"لا إله إلا الله 100 مرة"},{type:"دعاء", text:"اللهم فرّج همي ويسّر لي أمري"},{type:"ذكر", text:"سبحان الله 33 مرة"},{type:"دعاء", text:"اللهم اغفر لي ولوالديّ"},{type:"ذكر", text:"الحمد لله 33 مرة"},{type:"دعاء", text:"اللهم اجعلني من الصالحين"},{type:"ذكر", text:"أستغفر الله وأتوب إليه"},{type:"دعاء", text:"اللهم ارزقني الرزق الحلال"},
+{type:"ذكر", text:"سبحان الله وبحمده 100 مرة"},{type:"دعاء", text:"اللهم احفظ لي أحبتي"},{type:"ذكر", text:"لا حول ولا قوة إلا بالله"},{type:"دعاء", text:"اللهم اجعل يومي خير"},{type:"ذكر", text:"سبحان الله العظيم 33 مرة"},{type:"دعاء", text:"اللهم طمئن قلبي"},{type:"ذكر", text:"أستغفر الله العظيم"},{type:"دعاء", text:"اللهم فرّج كرب جميع المظلومين"},{type:"ذكر", text:"لا إله إلا الله وحده لا شريك له"},{type:"دعاء", text:"اللهم اجعلني شاكرًا دائمًا"},
+{type:"ذكر", text:"سبحان الله وبحمده سبحان الله العظيم"},{type:"دعاء", text:"اللهم اجعلني من عبادك الصالحين"},{type:"ذكر", text:"أستغفر الله من كل ذنب"},{type:"دعاء", text:"اللهم اجعل رزقي مباركًا"},{type:"ذكر", text:"الحمد لله على كل حال"},{type:"دعاء", text:"اللهم اجعلني من الفائزين"},{type:"ذكر", text:"سبحان الله وبحمده"},{type:"دعاء", text:"اللهم ارزقني العلم النافع"},{type:"ذكر", text:"لا إله إلا الله"},{type:"دعاء", text:"اللهم اهدني للصراط المستقيم"},
+{type:"ذكر", text:"سبحان الله"}
+];
+
+const duas = [
+"اللهم اهدني لما تحبه وترضاه","اللهم فرّج همي ويسّر لي أمري","اللهم اجعل قلبي مطمئنًا","اللهم احفظ لي أحبتي","اللهم ارزقني رزقًا حلالًا مباركًا","اللهم اجعل يومي خيرًا","اللهم اجعلني شاكرًا دائمًا","اللهم اغفر لي ولوالديّ","اللهم اجعلني من الصالحين","اللهم اجعلني من عبادك المقربين","اللهم اجعل حياتي طاعة وفرح","اللهم اجعلني من الناجحين في الدنيا والآخرة","اللهم اجعل لي نصيبًا من السعادة","اللهم طمئن قلبي","اللهم فرّج كرب جميع المظلومين","اللهم اجعل رزقي مباركًا","اللهم اهدني للصراط المستقيم","اللهم اجعلني من الفائزين","اللهم اجعل عملي خالصًا لوجهك","اللهم اجعلني محبوبًا عند خلقك","اللهم ارزقني العلم النافع","اللهم اجعل قلبي خاشعًا","اللهم اجعل سمعي وبصري مفيدين","اللهم اجعل كلامي طيبًا","اللهم اجعلني ممن يستمعون القول فيتبعون أحسنه","اللهم اجعل لي حظًا حسنًا اليوم","اللهم اجعلني من عبادك الصالحين","اللهم اجعل يومي مليء بالرضا","اللهم ارزقني بركة في وقتي"
+];
+
+const goodNews = [
+"رزقك قريب جدًا","دعاؤك مستجاب","فرج كبير في الطريق","نور الله معاك","سعادة قلبك اليوم","نجاحك قريب","حياة مليئة بالطمأنينة","حب من الله حولك","راحة البال","فرحة كبيرة في انتظارك","أجرك مضاعف","دعاء لك بدون أن تعرف","سلام داخلي","فرج همك قريب","أمان الله عليك","ربنا معاك في كل خطوة","توفيق كبير","خير كثير قادم","ساعات سعيدة","تيسير الأمور","راحة القلب","نور على الطريق","دعاء مستجاب اليوم","حياة هادئة","رزق حلال","سعادة ورضا","فرحة في قلبك","توفيق في عملك","خير لا يعد","أحلام محققة","سلام داخلي عميق","راحة وطمأنينة","الفرج قريب جدًا","دعاءك مسموع","حب في حياتك","رضا من الله","رحمة كبيرة","نور في قلبك","راحة كبيرة اليوم","نجاح قريب","تيسير كبير","حب وعطاء","أمل متجدد","سعادة دائمة","فرج من الله","بركة اليوم","أمنية تتحقق","رزقك وفير","دعاء مقبول","نور دائم","حياة مباركة"
+];
+
+/* ================== وظائف الموقع ================== */
+const app = document.getElementById("app");
+
+function home() {
+  app.innerHTML = `
+    <div class="card" onclick="showDays('message')">🌙 رسالتك اليوم</div>
+    <div class="card" onclick="showDays('challenge')">✨ تحدي الحسنات</div>
+    <div class="card" onclick="showDays('dua')">🤲 دعوة ليك النهارده</div>
+    <div class="card" onclick="showGoodNews()">🎉 بشرى من الله</div>
+  `;
+}
+
+function showDays(type) {
+  let days = "";
+  for (let i=1;i<=30;i++){
+    days += `<div class="day-btn" onclick="openDay(${i},'${type}')">اليوم ${i}</div>`;
+  }
+  app.innerHTML = `<div class="card" onclick="home()">⬅ رجوع</div>
+                   <h1>${type==='message'?'رسالتك اليوم':type==='challenge'?'تحدي الحسنات':'دعوة ليك النهارده'}</h1>
+                   ${days}`;
+}
+
+function openDay(day,type){
+  let content = "";
+  let tasbeeh = "";
+  if(type==='message') content = messages[day-1];
+  if(type==='challenge'){
+    content = challenges[day-1].text;
+    if(challenges[day-1].type==='ذكر'){
+      tasbeeh = `<div>السبحة الإلكترونية: <span id="counter">0</span> 🔹</div>
+                 <div id="tasbeeh" onclick="increment()">اضغط هنا للعد</div>`;
+    }
+  }
+  if(type==='dua') content = duas[day-1];
+
+  app.innerHTML = `<div class="card" onclick="showDays('${type}')">⬅ رجوع</div>
+                   <h1>${type==='message'?'اليوم '+day:type==='challenge'?'تحدي اليوم '+day:'دعاء اليوم '+day}</h1>
+                   <div class="card">${content}</div>
+                   <div class="challenge-section">${tasbeeh}</div>`;
+}
+
+let count = 0;
+function increment(){
+  count++;
+  document.getElementById("counter").innerText = count;
+}
+
+function showGoodNews(){
+  let index = Math.floor(Math.random()*goodNews.length);
+  app.innerHTML = `<div class="card" onclick="home()">⬅ رجوع</div>
+                   <h1>🎉 بشرى من الله</h1>
+                   <div class="card">${goodNews[index]}</div>
+                   <div class="spin-btn" onclick="showGoodNews()">⚡ جرّب حظك مرة أخرى</div>`;
+}
+
+home();
+</script>
+</body>
+</html>
